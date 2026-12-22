@@ -48,7 +48,7 @@ performance or a guarantee. There is no velocity, inertia, continuous geometry,
 lidar physics or Gazebo measurement in the harness; inflation is separately
 unit-tested.
 
-## ROS 2 integration (not executed in the build environment)
+## ROS 2 integration (Jazzy smoke verified in CI)
 
 Install ROS 2 Jazzy and colcon on a compatible Linux system. Copy this package to
 a ROS 2 workspace's src directory and build:
@@ -66,9 +66,7 @@ Inputs: /map (reliable transient-local OccupancyGrid), /planner_pose and
 (1). A valid publisher should refresh map/pose snapshots at appropriate rates;
 the planner intentionally holds once receipt age exceeds the configured time.
 No robot command topic is published. Subscribe in RViz to visualize the
-research path. Gazebo and Nav2 can supply occupancy maps and pose through an
-explicit adapter; their live integration, message transport and physics
-simulation have **not** been run here (ROS/Gazebo not installed). See
+research path. The [22 December 2026 CI run](https://github.com/BadrEss01/Duckie_Town/actions/runs/51045921192) built this package with colcon inside the official ROS Jazzy container, ran all ten tests, and verified actual ROS 2 message transport: a three-cell path and empty-path response to stale pose input. Gazebo and Nav2 can supply occupancy maps and pose through an explicit adapter; their end-to-end integration and physics simulation remain **unverified**. See
 [Nav2 Gazebo setup](https://docs.nav2.org/jazzy/configuration_and_development/first_time_robot_setup_guide/gazebo/).
 Never connect this research output to a physical robot without a separately
 validated controller, transforms, emergency stop and independent watchdog.
