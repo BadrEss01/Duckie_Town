@@ -8,6 +8,10 @@ Python experiments collected during robotics coursework, using a Duckietown ROS 
 
 **Status:** historical coursework under documentation and reproducibility review. This is not a complete, validated autonomous-driving stack.
 
+## Recent ROS 2 project (December 2026)
+
+[Indoor Navigation Lab](projects/indoor_nav_lab/README.md) is a separate AI-assisted extension with deterministic grid navigation, fault-testing scenarios and ten automated tests. Its ROS 2 Jazzy package build and message-transport smoke test passed in [CI](https://github.com/BadrEss01/Duckie_Town/actions/runs/51045921192). This is not a Gazebo-physics or physical-robot validation; the original ROS 1 project remains below.
+
 ## Runnable ROS package (2026 extension)
 
 The new `packages/duckie_lane_following/` catkin package wraps the image-to-steering
