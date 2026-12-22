@@ -1,0 +1,32 @@
+name: Indoor navigation ROS 2 smoke
+on:
+  push:
+    paths:
+      - 'projects/indoor_nav_lab/**'
+      - '.github/workflows/indoor-nav-ros2.yml'
+  pull_request:
+    paths:
+      - 'projects/indoor_nav_lab/**'
+      - '.github/workflows/indoor-nav-ros2.yml'
+permissions:
+  contents: read
+jobs:
+  jazzy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container: ros:jazzy-ros-base
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run test suite and build
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          cd projects/indoor_nav_lab
+          python3 -m unittest discover -s test -v
+          python3 -m indoor_nav_lab.benchmark --json
+          mkdir -p /tmp/nav_ws/src
+          cp -r . /tmp/nav_ws/src/indoor_nav_lab
+          cd /tmp/nav_ws
+          colcon build --packages-select indoor_nav_lab
+          source install/setup.bash
+          python3 src/indoor_nav_lab/integration/smoke.py

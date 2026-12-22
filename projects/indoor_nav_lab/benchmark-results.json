@@ -1,0 +1,42 @@
+[
+  {
+    "case": "nominal",
+    "goal_reached": true,
+    "steps": 27,
+    "hold_ticks": 0,
+    "collisions": 0,
+    "replan_attempts": 27,
+    "stale_holds": 0,
+    "no_route_holds": 0
+  },
+  {
+    "case": "dynamic",
+    "goal_reached": true,
+    "steps": 15,
+    "hold_ticks": 0,
+    "collisions": 0,
+    "replan_attempts": 15,
+    "stale_holds": 0,
+    "no_route_holds": 0
+  },
+  {
+    "case": "sensor_dropout",
+    "goal_reached": true,
+    "steps": 27,
+    "hold_ticks": 5,
+    "collisions": 0,
+    "replan_attempts": 32,
+    "stale_holds": 5,
+    "no_route_holds": 0
+  },
+  {
+    "case": "blocked",
+    "goal_reached": false,
+    "steps": 0,
+    "hold_ticks": 1,
+    "collisions": 0,
+    "replan_attempts": 1,
+    "stale_holds": 0,
+    "no_route_holds": 1
+  }
+]
